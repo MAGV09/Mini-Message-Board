@@ -1,22 +1,29 @@
+const { randomUUID } = require('crypto');
+const createError = require('http-errors');
+
+const messages = [
+  { id: randomUUID(), text: 'Hi there!', user: 'Amando', added: new Date() },
+  { id: randomUUID(), text: 'Hello World!', user: 'Charles', added: new Date() },
+];
 async function getHomepage(req, res) {
-  const links = [
-    { href: '/', text: 'Home' },
-    { href: 'about', text: 'About' },
-  ];
-  res.render('index', { title: 'Homepage', links });
+  res.render('index', { title: 'Mini Messageboard', messages });
 }
 
-async function getAbout(req, res) {
-  res.send('<h1>About</h1>');
+async function getMessageForm(req, res) {
+  res.render('form', { title: 'Message Form' });
 }
 
-async function getContact(req, res) {
-  res.send('<h1>Contact</h1>');
+async function createMessage(req, res) {
+  const { text, user } = req.body;
+  messages.push({ id: randomUUID(), text, user, added: new Date() });
+  res.redirect('/');
 }
-
-async function postContact(req, res) {
-  console.log('post contact request');
-  res.send('<h1>Contact</h1>');
+async function getMessageDetails(req, res) {
+  const { id } = req.params;
+  const message = messages.find((message) => message.id === id);
+  if (!message) {
+    throw createError(404, 'Message not found');
+  }
+  res.render('details', { title: 'Message Details', message });
 }
-
-module.exports = { getHomepage, getAbout, getContact, postContact };
+module.exports = { getHomepage, getMessageForm, createMessage, getMessageDetails };

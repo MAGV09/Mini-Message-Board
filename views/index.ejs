@@ -3,7 +3,15 @@
   <%- include('./partials/head') %>
   <body>
     <%- include('./partials/nav') %>
-
+    <% messages.forEach(message => {%>
+      <div class="msg-container" data-id="<%= message.id %>">
+       <h3><%= message.user %></h3>
+       <p><%= message.text %></p>
+       <p>at <%= message.added %></p>
+       <a href="/details/<%= message.id %>">Details</a>
+      </div>
+    
+    <%  }); %>  
     <%- include('./partials/footer') %>
   </body>
 </html>

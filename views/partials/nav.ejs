@@ -1,11 +1,14 @@
 <nav>
   <ul>
-    <% for (let i = 0; i < links.length; i++) { %>
-      <li>
-        <a href="<%= links[i].href %>">
-          <span> <%= links[i].text %> </span>
-        </a>
-      </li>
-    <% } %>
+    <li>
+      <a href="/">
+        <span>Home</span>
+      </a>
+    </li>
+    <li>
+      <a href="/new">
+        <span>Create a Message</span>
+      </a>
+    </li>
   </ul>
 </nav>
