@@ -4,10 +4,19 @@
 <body>
   <%- include('./partials/nav') %>
 
-    <div class="msg-container">
-       <h3><%= message.user %></h3>
-       <p><%= message.text %></p>
-       <p>at <%= message.added %></p>
-      </div>
+  <div class="page">
+    <div class="page-header">
+      <h1>Message Details</h1>
+    </div>
+
+    <div class="detail-card">
+      <p class="detail-user"><%= message.user %></p>
+      <p class="detail-text"><%= message.text %></p>
+      <p class="detail-date">Posted on <%= message.added.toLocaleString() %></p>
+      <a class="back-link" href="/">← Back to board</a>
+    </div>
+  </div>
+
+  <%- include('./partials/footer') %>
 </body>
 </html>

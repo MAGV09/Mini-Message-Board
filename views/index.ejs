@@ -1,17 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
-  <%- include('./partials/head') %>
-  <body>
-    <%- include('./partials/nav') %>
-    <% messages.forEach(message => {%>
-      <div class="msg-container" data-id="<%= message.id %>">
-       <h3><%= message.user %></h3>
-       <p><%= message.text %></p>
-       <p>at <%= message.added %></p>
-       <a href="/details/<%= message.id %>">Details</a>
+<%- include('./partials/head') %>
+<body>
+  <%- include('./partials/nav') %>
+
+  <div class="page">
+    <div class="page-header">
+      <h1>Message Board</h1>
+      <p><%= messages.length %> message<%= messages.length !== 1 ? 's' : '' %></p>
+    </div>
+
+    <% if (messages.length === 0) { %>
+      <div class="empty">
+        <p>No messages yet. <a href="/new">Be the first to post.</a></p>
       </div>
-    
-    <%  }); %>  
-    <%- include('./partials/footer') %>
-  </body>
+    <% } else { %>
+      <div class="messages-list">
+        <% messages.forEach(message => { %>
+          <div class="msg-container" data-id="<%= message.id %>">
+            <h3><%= message.user %></h3>
+            <p><%= message.text %></p>
+            <p class="msg-date"><%= message.added.toLocaleString() %></p>
+            <a href="/details/<%= message.id %>">View details →</a>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+
+  <%- include('./partials/footer') %>
+</body>
 </html>

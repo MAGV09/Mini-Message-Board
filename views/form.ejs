@@ -3,10 +3,28 @@
 <%- include('./partials/head') %>
 <body>
   <%- include('./partials/nav') %>
-  <form method="POST" action="/new">
-    <input type="text" name="user" placeholder="User">
-    <input type="text" name="text" placeholder="Message">
-   <button type="submit">Add</button>
-  </form>
+
+  <div class="page">
+    <div class="page-header">
+      <h1>New Message</h1>
+      <p>Share something with the board.</p>
+    </div>
+
+    <div class="form-card">
+      <form method="POST" action="/new">
+        <div class="form-group">
+          <label for="user">Your name</label>
+          <input type="text" id="user" name="user" placeholder="e.g. Amando" required>
+        </div>
+        <div class="form-group">
+          <label for="text">Message</label>
+          <textarea id="text" name="text" rows="4" placeholder="Write something..." required></textarea>
+        </div>
+        <button type="submit">Post message</button>
+      </form>
+    </div>
+  </div>
+
+  <%- include('./partials/footer') %>
 </body>
 </html>
