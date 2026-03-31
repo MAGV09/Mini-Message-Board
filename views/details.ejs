@@ -10,10 +10,13 @@
     </div>
 
     <div class="detail-card">
+      <% messages.forEach(message => { %>
       <p class="detail-user"><%= message.user %></p>
       <p class="detail-text"><%= message.text %></p>
       <p class="detail-date">Posted on <%= message.added.toLocaleString() %></p>
       <a class="back-link" href="/">← Back to board</a>
+   <%   }); %>
+ 
     </div>
   </div>
 
